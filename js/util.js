@@ -23,11 +23,13 @@ window.LR = window.LR || {};
   LR.ANGULO_NORMA = (Math.atan(1 / 12) * 180) / Math.PI; // 4,7636°
 
   /** Todas as medidas de uma rampa a partir do ângulo (graus) e do comprimento no chão (cm). */
+  /** NBR 9050:2020, Tabela 4: com inclinação acima de 6,25% até 8,33%, cada segmento vence no máximo 80 cm. */
+  LR.SEGMENTO_MAX = 80;
   LR.medidas = (angulo, chao) => {
     const t = Math.tan(LR.rad(angulo));
     const h = chao * t;
     const r = Math.hypot(chao, h);
-    return { a: angulo, c: chao, h, r, tg: h / chao, sen: h / r, cos: chao / r, pct: t * 100, atende: t <= LR.NORMA + 1e-9 };
+    return { a: angulo, c: chao, h, r, tg: h / chao, sen: h / r, cos: chao / r, pct: t * 100, atende: t <= LR.NORMA + 1e-9, patamar: h > LR.SEGMENTO_MAX + 1e-9 };
   };
 
   /** Lê número digitado com vírgula ou ponto. Devolve NaN se não for número. */

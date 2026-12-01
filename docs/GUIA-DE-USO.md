@@ -10,6 +10,9 @@ Nada precisa de cadastro. O apelido, as insígnias e as preferências ficam só 
 
 ## Início
 
+Na caixa **“De onde vem o 1 para 12?”** está a contextualização da norma: 1 : 12 (8,33%) é o limite adotado no Laboratório, que a NBR 9050:2020 (Tabela 4) admite para segmentos de rampa de até 80 cm de altura. Rampas mais suaves vencem desníveis maiores (6,25% até 1,00 m; 5% até 1,50 m).
+
+
 A pergunta da proposta e uma rampa viva. **Arraste a ponta amarela**: o ângulo, a inclinação em porcentagem e a razão “1 : n” mudam na hora, e o selo diz se a rampa atende à norma. Pelo teclado, clique na ponta amarela (ou chegue a ela com Tab) e use as setas.
 
 Pergunta para começar a conversa: *“O pedreiro diz que uns 5 graus está dentro da norma. Ele está certo?”* (Não está: 5° dá 8,75%.)
@@ -27,7 +30,7 @@ Pergunta para começar a conversa: *“O pedreiro diz que uns 5 graus está dent
 | Mostrar os valores das razões | Desligado, as razões aparecem como “calcule”: a turma calcula primeiro. |
 | Mostrar os nomes | Troca h ÷ c, h ÷ r e c ÷ r por tangente, seno e cosseno, e nomeia os lados no desenho. Liga sozinho quando alguém termina o Descobrir. |
 | Mostrar o limite da norma | Linha verde tracejada de 1 : 12, saindo do mesmo ponto que a rampa. |
-| Esforço para subir | Modelo simplificado, sem atrito: empurrar 100 kg (pessoa e cadeira) rampa acima exige força parecida com erguer 100 × sen θ kg. Na rampa da norma, cerca de 8,3 kg; a 30°, 50 kg. |
+| Esforço para subir | Modelo simplificado: pessoa e cadeira somam 100 kg, um peso de 100 kgf (≈ 981 N). Subir com velocidade constante exige vencer a parte do peso ao longo da rampa: 100 kgf × sen θ (≈ 981 N × sen θ). Na rampa da norma, cerca de 8,3 kgf (≈ 82 N); a 30°, 50 kgf (≈ 490 N). Ignora atrito, resistência das rodas e arrancada: na vida real, o esforço é maior. |
 | Tabela da turma | Registra rampas; o botão Copiar leva a tabela para uma planilha. |
 
 ### Os oito desafios
@@ -59,7 +62,7 @@ No final, os nomes tangente, seno e cosseno aparecem, junto com a origem da pala
 
 O apelido aparece no certificado. O interruptor **Modo relâmpago** liga o cronômetro do Rampa legal?; ele vem desligado para que ninguém seja pressionado pelo tempo.
 
-**Olho de engenheiro.** Cinco rampas sem o ângulo; arraste o palpite. Pontos por rampa: 100 menos 10 por grau de erro. Depois de cada palpite, aparecem o ângulo real, a tangente, o seno, o cosseno e a inclinação. Insígnia com 350 pontos.
+**Olho de engenheiro.** Cinco rampas sem o ângulo; arraste o palpite. Depois de cada palpite, aparecem as medidas no desenho e o cálculo: altura ÷ chão = tangente, e tan⁻¹ dá o ângulo. Estimar não substitui calcular: o jogo treina a noção de tamanho dos ângulos e mostra como conferir pela conta. Pontos por rampa: 100 menos 10 por grau de erro. Depois de cada palpite, aparecem o ângulo real, a tangente, o seno, o cosseno e a inclinação. Insígnia com 350 pontos.
 
 **Rampa legal?** Dez cartas sorteadas entre 22. Cada carta descreve uma rampa em graus, porcentagem, razão, medidas, seno, tangente ou “à moda do seked”. Estratégia: transformar tudo em tangente e comparar com 0,0833. Pegadinhas: “5°” não atende (8,75%); “sen θ = 0,09” não atende; “8,33%” atende (é o limite). Insígnia com 8 acertos.
 

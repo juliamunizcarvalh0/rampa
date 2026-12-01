@@ -12,8 +12,9 @@
       $("h-pct").textContent = fmt(m.pct, 2) + "%";
       const inv = 1 / m.tg; $("h-raz").textContent = "1 : " + (Math.abs(inv - Math.round(inv)) < 0.05 ? fmt(Math.round(inv), 0) : fmt(inv, 1));
       const selo = $("h-selo");
-      selo.className = "selo-norma " + (m.atende ? "ok" : "nao");
-      selo.textContent = m.atende ? "Atende à norma" : "Não atende à norma";
+      const ok = m.atende && !m.patamar;
+      selo.className = "selo-norma " + (ok ? "ok" : "nao");
+      selo.textContent = !m.atende ? "Não atende à norma" : m.patamar ? "Inclinação ok, mas passa de 80 cm: precisa de patamar" : "Atende à norma";
     };
     LR.heroi = new LR.Rampa($("svgHeroi"), { angulo: LR.ANGULO_NORMA, chao: 432, aoMudar: atualiza });
     atualiza(LR.heroi.medidas());
@@ -67,10 +68,11 @@
     ["th1", "th2", "th3"].forEach((id, i) => ($(id).textContent = nomes ? ["tg", "sen", "cos"][i] : ["h ÷ c", "h ÷ r", "c ÷ r"][i]));
     const est = $("estadoNorma");
     est.className = "estado-norma " + (m.atende ? "ok" : "nao");
-    est.textContent = (m.atende ? "Atende à norma: " : "Não atende à norma: ") + `inclinação de ${fmt(m.pct, 2)}% (o limite é 8,33%).`;
-    const kg = 100 * m.sen;
-    $("esfTxt").textContent = `como erguer ≈ ${fmt(kg, 1)} kg`;
-    $("esfBarra").style.width = Math.min(100, (kg / 50) * 100) + "%";
+    est.textContent = (m.atende ? "Atende à norma: " : "Não atende à norma: ") + `inclinação de ${fmt(m.pct, 2)}% (limite adotado: 8,33%).` +
+      (m.atende && m.patamar ? ` Atenção: a altura passa de 80 cm. Com 8,33%, a NBR 9050 permite no máximo 80 cm por segmento; acima disso, é preciso um patamar no meio ou uma inclinação menor.` : "");
+    const kgf = 100 * m.sen;
+    $("esfTxt").textContent = `≈ ${fmt(kgf, 1)} kgf (≈ ${fmt(kgf * 9.81, 0)} N)`;
+    $("esfBarra").style.width = Math.min(100, (kgf / 50) * 100) + "%";
     document.querySelectorAll("[data-preset]").forEach((b) => {
       const [a] = b.dataset.preset.split(",").map(Number);
       b.setAttribute("aria-pressed", Math.abs(a - m.a) < 0.02 ? "true" : "false");

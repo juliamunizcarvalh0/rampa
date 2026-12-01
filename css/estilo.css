@@ -243,6 +243,14 @@ input[type=text]{border:2px solid var(--nanquim);border-radius:var(--raio);paddi
 .insignia svg{width:72px;height:72px;display:block;margin:0 auto 4px}
 .insignia.apagada{opacity:.35;filter:grayscale(1)}
 
+/* Caixa "de onde vem o 1 para 12" */
+.sobre-norma{margin:10px 0 0;border:2px solid var(--nanquim);border-radius:var(--raio);background:var(--branco);padding:8px 12px;max-width:34rem}
+.sobre-norma summary{cursor:pointer;font-weight:700}
+.sobre-norma p{margin:.6em 0}
+.tabela-norma{border-collapse:collapse;width:100%;font-size:.92rem}
+.tabela-norma th,.tabela-norma td{border:1px solid var(--grafite);padding:4px 8px;text-align:left}
+.tabela-norma th{background:var(--nanquim);color:var(--papel)}
+
 /* ---------- 12. Painel de acessibilidade, diálogos e avisos ---------- */
 dialog{border:3px solid var(--nanquim);border-radius:12px;padding:0;max-width:min(560px,94vw);background:var(--branco);color:var(--nanquim)}
 dialog::backdrop{background:rgba(21,35,59,.55)}

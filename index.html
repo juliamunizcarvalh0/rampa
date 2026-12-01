@@ -48,6 +48,15 @@
           <div><b id="h-raz">1 : 12</b><small>razão</small></div>
         </div>
         <p><span id="h-selo" class="selo-norma ok">Atende à norma</span></p>
+        <details class="sobre-norma">
+          <summary>De onde vem o “1 para 12”?</summary>
+          <p>Neste laboratório, <b>1 : 12 (8,33%)</b> é o limite adotado. Ele é o máximo que a ABNT NBR 9050:2020 (Tabela 4) admite para rampas, desde que cada segmento vença no máximo <b>80 cm</b> de altura. Todas as rampas dos desafios e dos jogos ficam abaixo disso.</p>
+          <table class="tabela-norma">
+            <thead><tr><th>Inclinação</th><th>Desnível máximo por segmento</th></tr></thead>
+            <tbody><tr><td>até 5% (1 : 20)</td><td>1,50 m</td></tr><tr><td>de 5% a 6,25% (1 : 16)</td><td>1,00 m</td></tr><tr><td>de 6,25% a 8,33% (1 : 12)</td><td>0,80 m (no máximo 15 segmentos)</td></tr></tbody>
+          </table>
+          <p class="nota">Abaixo de 5%, a norma considera piso, e não rampa. Entre 8,33% e 12,5%, só em reformas, quando não há outra solução (Tabela 5). Rampas mais suaves vencem desníveis maiores.</p>
+        </details>
         <div class="fila" style="margin-top:18px">
           <a class="btn tinta" href="#laboratorio">Entrar no laboratório</a>
           <a class="btn obra" href="#jogos">Jogar</a>
@@ -109,7 +118,7 @@
         <div class="esforco" aria-live="polite">
           <div class="fila" style="justify-content:space-between"><b>Esforço para subir</b><span id="esfTxt"></span></div>
           <div class="barra" aria-hidden="true"><i id="esfBarra"></i></div>
-          <p class="nota" style="margin-top:6px">Modelo simplificado, sem atrito: para subir, quem empurra uma cadeira com 100 kg (pessoa e cadeira) faz uma força parecida com a de erguer 100 × sen θ kg.</p>
+          <p class="nota" style="margin-top:6px">Modelo simplificado. Pessoa e cadeira somam 100 kg de massa, ou seja, um peso de 100 kgf (cerca de 981 N). Para subir com velocidade constante, é preciso vencer a parte do peso que puxa rampa abaixo: <b>100 kgf × sen θ</b> (≈ 981 N × sen θ). O modelo ignora atrito, resistência das rodas e arrancada; na vida real, o esforço é maior.</p>
         </div>
       </div>
     </div>
@@ -158,10 +167,10 @@
       <div class="grade-3">
         <button class="cartao-jogo" data-jogo="olho">
           <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="#FFF3D1" stroke="#15233B" stroke-width="2.5"/><path d="M8 44 H46 V20 Z" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5"/><path d="M19 44 A11 11 0 0 0 18 39" fill="none" stroke="#FFC53D" stroke-width="4"/><text x="23" y="40" font-size="12" font-weight="700" fill="#15233B">?</text></svg>
-          <h3>Olho de engenheiro</h3><p>Uma rampa aparece sem o ângulo. Quanto mais perto o seu palpite, mais pontos.</p><span class="rodape">5 rampas · cerca de 3 min</span></button>
+          <h3>Olho de engenheiro</h3><p>Estime o ângulo de uma rampa. Depois de cada palpite, as medidas aparecem e você vê como calcular o ângulo pela tangente.</p><span class="rodape">5 rampas · cerca de 3 min</span></button>
         <button class="cartao-jogo" data-jogo="legal">
           <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="30" height="40" rx="4" fill="#fff" stroke="#15233B" stroke-width="2.5" transform="rotate(-8 21 28)"/><rect x="18" y="8" width="30" height="40" rx="4" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5"/><text x="33" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#15233B">5°</text></svg>
-          <h3>Rampa legal?</h3><p>Graus, porcentagem, razão ou seno. A rampa da carta atende à norma?</p><span class="rodape">10 cartas · cerca de 3 min</span></button>
+          <h3>Rampa legal?</h3><p>Graus, porcentagem, razão ou seno. A rampa da carta atende ao limite de 1 : 12?</p><span class="rodape">10 cartas · cerca de 3 min</span></button>
         <button class="cartao-jogo" data-jogo="missoes">
           <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 46 L24 14 L42 46 Z" fill="#FFF3D1" stroke="#15233B" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 46 H52 V40 Z" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5" stroke-linejoin="round"/></svg>
           <h3>Missões</h3><p>Seis problemas: o jardim, a biblioteca, a escada rolante, a pista de skate e a Grande Pirâmide.</p><span class="rodape">6 missões · cerca de 6 min</span></button>
