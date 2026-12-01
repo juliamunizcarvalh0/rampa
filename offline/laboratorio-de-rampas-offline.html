@@ -256,6 +256,14 @@ input[type=text]{border:2px solid var(--nanquim);border-radius:var(--raio);paddi
 .insignia svg{width:72px;height:72px;display:block;margin:0 auto 4px}
 .insignia.apagada{opacity:.35;filter:grayscale(1)}
 
+/* Caixa "de onde vem o 1 para 12" */
+.sobre-norma{margin:10px 0 0;border:2px solid var(--nanquim);border-radius:var(--raio);background:var(--branco);padding:8px 12px;max-width:34rem}
+.sobre-norma summary{cursor:pointer;font-weight:700}
+.sobre-norma p{margin:.6em 0}
+.tabela-norma{border-collapse:collapse;width:100%;font-size:.92rem}
+.tabela-norma th,.tabela-norma td{border:1px solid var(--grafite);padding:4px 8px;text-align:left}
+.tabela-norma th{background:var(--nanquim);color:var(--papel)}
+
 /* ---------- 12. Painel de acessibilidade, diálogos e avisos ---------- */
 dialog{border:3px solid var(--nanquim);border-radius:12px;padding:0;max-width:min(560px,94vw);background:var(--branco);color:var(--nanquim)}
 dialog::backdrop{background:rgba(21,35,59,.55)}
@@ -312,6 +320,15 @@ canvas.confete{position:fixed;inset:0;pointer-events:none;z-index:55}
           <div><b id="h-raz">1 : 12</b><small>razão</small></div>
         </div>
         <p><span id="h-selo" class="selo-norma ok">Atende à norma</span></p>
+        <details class="sobre-norma">
+          <summary>De onde vem o “1 para 12”?</summary>
+          <p>Neste laboratório, <b>1 : 12 (8,33%)</b> é o limite adotado. Ele é o máximo que a ABNT NBR 9050:2020 (Tabela 4) admite para rampas, desde que cada segmento vença no máximo <b>80 cm</b> de altura. Todas as rampas dos desafios e dos jogos ficam abaixo disso.</p>
+          <table class="tabela-norma">
+            <thead><tr><th>Inclinação</th><th>Desnível máximo por segmento</th></tr></thead>
+            <tbody><tr><td>até 5% (1 : 20)</td><td>1,50 m</td></tr><tr><td>de 5% a 6,25% (1 : 16)</td><td>1,00 m</td></tr><tr><td>de 6,25% a 8,33% (1 : 12)</td><td>0,80 m (no máximo 15 segmentos)</td></tr></tbody>
+          </table>
+          <p class="nota">Abaixo de 5%, a norma considera piso, e não rampa. Entre 8,33% e 12,5%, só em reformas, quando não há outra solução (Tabela 5). Rampas mais suaves vencem desníveis maiores.</p>
+        </details>
         <div class="fila" style="margin-top:18px">
           <a class="btn tinta" href="#laboratorio">Entrar no laboratório</a>
           <a class="btn obra" href="#jogos">Jogar</a>
@@ -373,7 +390,7 @@ canvas.confete{position:fixed;inset:0;pointer-events:none;z-index:55}
         <div class="esforco" aria-live="polite">
           <div class="fila" style="justify-content:space-between"><b>Esforço para subir</b><span id="esfTxt"></span></div>
           <div class="barra" aria-hidden="true"><i id="esfBarra"></i></div>
-          <p class="nota" style="margin-top:6px">Modelo simplificado, sem atrito: para subir, quem empurra uma cadeira com 100 kg (pessoa e cadeira) faz uma força parecida com a de erguer 100 × sen θ kg.</p>
+          <p class="nota" style="margin-top:6px">Modelo simplificado. Pessoa e cadeira somam 100 kg de massa, ou seja, um peso de 100 kgf (cerca de 981 N). Para subir com velocidade constante, é preciso vencer a parte do peso que puxa rampa abaixo: <b>100 kgf × sen θ</b> (≈ 981 N × sen θ). O modelo ignora atrito, resistência das rodas e arrancada; na vida real, o esforço é maior.</p>
         </div>
       </div>
     </div>
@@ -422,10 +439,10 @@ canvas.confete{position:fixed;inset:0;pointer-events:none;z-index:55}
       <div class="grade-3">
         <button class="cartao-jogo" data-jogo="olho">
           <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="#FFF3D1" stroke="#15233B" stroke-width="2.5"/><path d="M8 44 H46 V20 Z" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5"/><path d="M19 44 A11 11 0 0 0 18 39" fill="none" stroke="#FFC53D" stroke-width="4"/><text x="23" y="40" font-size="12" font-weight="700" fill="#15233B">?</text></svg>
-          <h3>Olho de engenheiro</h3><p>Uma rampa aparece sem o ângulo. Quanto mais perto o seu palpite, mais pontos.</p><span class="rodape">5 rampas · cerca de 3 min</span></button>
+          <h3>Olho de engenheiro</h3><p>Estime o ângulo de uma rampa. Depois de cada palpite, as medidas aparecem e você vê como calcular o ângulo pela tangente.</p><span class="rodape">5 rampas · cerca de 3 min</span></button>
         <button class="cartao-jogo" data-jogo="legal">
           <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="30" height="40" rx="4" fill="#fff" stroke="#15233B" stroke-width="2.5" transform="rotate(-8 21 28)"/><rect x="18" y="8" width="30" height="40" rx="4" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5"/><text x="33" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#15233B">5°</text></svg>
-          <h3>Rampa legal?</h3><p>Graus, porcentagem, razão ou seno. A rampa da carta atende à norma?</p><span class="rodape">10 cartas · cerca de 3 min</span></button>
+          <h3>Rampa legal?</h3><p>Graus, porcentagem, razão ou seno. A rampa da carta atende ao limite de 1 : 12?</p><span class="rodape">10 cartas · cerca de 3 min</span></button>
         <button class="cartao-jogo" data-jogo="missoes">
           <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 46 L24 14 L42 46 Z" fill="#FFF3D1" stroke="#15233B" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 46 H52 V40 Z" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5" stroke-linejoin="round"/></svg>
           <h3>Missões</h3><p>Seis problemas: o jardim, a biblioteca, a escada rolante, a pista de skate e a Grande Pirâmide.</p><span class="rodape">6 missões · cerca de 6 min</span></button>
@@ -520,11 +537,13 @@ window.LR = window.LR || {};
   LR.ANGULO_NORMA = (Math.atan(1 / 12) * 180) / Math.PI; // 4,7636°
 
   /** Todas as medidas de uma rampa a partir do ângulo (graus) e do comprimento no chão (cm). */
+  /** NBR 9050:2020, Tabela 4: com inclinação acima de 6,25% até 8,33%, cada segmento vence no máximo 80 cm. */
+  LR.SEGMENTO_MAX = 80;
   LR.medidas = (angulo, chao) => {
     const t = Math.tan(LR.rad(angulo));
     const h = chao * t;
     const r = Math.hypot(chao, h);
-    return { a: angulo, c: chao, h, r, tg: h / chao, sen: h / r, cos: chao / r, pct: t * 100, atende: t <= LR.NORMA + 1e-9 };
+    return { a: angulo, c: chao, h, r, tg: h / chao, sen: h / r, cos: chao / r, pct: t * 100, atende: t <= LR.NORMA + 1e-9, patamar: h > LR.SEGMENTO_MAX + 1e-9 };
   };
 
   /** Lê número digitado com vírgula ou ponto. Devolve NaN se não for número. */
@@ -925,8 +944,9 @@ window.LR = window.LR || {};
       $("h-pct").textContent = fmt(m.pct, 2) + "%";
       const inv = 1 / m.tg; $("h-raz").textContent = "1 : " + (Math.abs(inv - Math.round(inv)) < 0.05 ? fmt(Math.round(inv), 0) : fmt(inv, 1));
       const selo = $("h-selo");
-      selo.className = "selo-norma " + (m.atende ? "ok" : "nao");
-      selo.textContent = m.atende ? "Atende à norma" : "Não atende à norma";
+      const ok = m.atende && !m.patamar;
+      selo.className = "selo-norma " + (ok ? "ok" : "nao");
+      selo.textContent = !m.atende ? "Não atende à norma" : m.patamar ? "Inclinação ok, mas passa de 80 cm: precisa de patamar" : "Atende à norma";
     };
     LR.heroi = new LR.Rampa($("svgHeroi"), { angulo: LR.ANGULO_NORMA, chao: 432, aoMudar: atualiza });
     atualiza(LR.heroi.medidas());
@@ -980,10 +1000,11 @@ window.LR = window.LR || {};
     ["th1", "th2", "th3"].forEach((id, i) => ($(id).textContent = nomes ? ["tg", "sen", "cos"][i] : ["h ÷ c", "h ÷ r", "c ÷ r"][i]));
     const est = $("estadoNorma");
     est.className = "estado-norma " + (m.atende ? "ok" : "nao");
-    est.textContent = (m.atende ? "Atende à norma: " : "Não atende à norma: ") + `inclinação de ${fmt(m.pct, 2)}% (o limite é 8,33%).`;
-    const kg = 100 * m.sen;
-    $("esfTxt").textContent = `como erguer ≈ ${fmt(kg, 1)} kg`;
-    $("esfBarra").style.width = Math.min(100, (kg / 50) * 100) + "%";
+    est.textContent = (m.atende ? "Atende à norma: " : "Não atende à norma: ") + `inclinação de ${fmt(m.pct, 2)}% (limite adotado: 8,33%).` +
+      (m.atende && m.patamar ? ` Atenção: a altura passa de 80 cm. Com 8,33%, a NBR 9050 permite no máximo 80 cm por segmento; acima disso, é preciso um patamar no meio ou uma inclinação menor.` : "");
+    const kgf = 100 * m.sen;
+    $("esfTxt").textContent = `≈ ${fmt(kgf, 1)} kgf (≈ ${fmt(kgf * 9.81, 0)} N)`;
+    $("esfBarra").style.width = Math.min(100, (kgf / 50) * 100) + "%";
     document.querySelectorAll("[data-preset]").forEach((b) => {
       const [a] = b.dataset.preset.split(",").map(Number);
       b.setAttribute("aria-pressed", Math.abs(a - m.a) < 0.02 ? "true" : "false");
@@ -1230,9 +1251,17 @@ window.LR = window.LR || {};
       $("btPalpite").addEventListener("click", function confirma() {
         const g = +$("palpite").value, erro = Math.abs(g - a), pts = Math.max(0, Math.round(100 - 10 * erro));
         pontos += pts; placar([["rampa", `${rodada} de 5`], ["pontos", pontos]]);
-        r.configurar({ ocultarAngulo: false });
+        r.configurar({ ocultarAngulo: false, ocultarCotas: false });
         const m = r.medidas();
-        $("retOlho").innerHTML = `<div class="retorno ${erro <= 3 ? "bom" : "pensa"}"><b>${fmt(a, 1)}°</b> de verdade · seu palpite: ${g}° · <b>+${pts} pontos</b><br>tg = ${fmt(m.tg, 3)} · sen = ${fmt(m.sen, 3)} · cos = ${fmt(m.cos, 3)} · inclinação de ${fmt(m.pct, 1)}%</div>`;
+        const ref = a < 10 ? "Rampas abaixo de 10° parecem quase planas: a altura é menos de 1/5 do chão. A rampa da norma (4,76°) sobe só 1 para cada 12."
+          : a < 27 ? "Entre 10° e 27°, a altura fica entre 1/5 e metade do chão (tangente de 0,18 a 0,5)."
+          : a < 40 ? "Perto de 30°, a altura é a metade da rampa inclinada (sen 30° = 0,5)."
+          : a <= 50 ? "Perto de 45°, a altura é igual ao chão (tg 45° = 1): o triângulo é metade de um quadrado."
+          : "Acima de 45°, a altura é maior que o chão (tangente maior que 1).";
+        $("retOlho").innerHTML = `<div class="retorno ${erro <= 3 ? "bom" : "pensa"}"><b>${fmt(a, 1)}°</b> de verdade · seu palpite: ${g}° · <b>+${pts} pontos</b>
+          <p style="margin:.5em 0 0"><b>Como saber sem adivinhar:</b> agora as medidas apareceram no desenho. Altura ÷ chão = ${fmt(m.h, 1)} ÷ ${fmt(m.c, 1)} = <b>${fmt(m.tg, 3)}</b>, que é a tangente do ângulo. Na calculadora, em graus: tan⁻¹(${fmt(m.tg, 3)}) = <b>${fmt(a, 1)}°</b>.</p>
+          <p style="margin:.4em 0 0">${ref}</p>
+          <p class="nota" style="margin:.4em 0 0">sen = ${fmt(m.sen, 3)} · cos = ${fmt(m.cos, 3)} · inclinação de ${fmt(m.pct, 1)}%. Estimar treina o olho; calcular dá a certeza.</p></div>`;
         LR.som(erro <= 3 ? "acerto" : "erro");
         $("palpite").disabled = true;
         const b = $("btPalpite"); b.textContent = rodada < 5 ? "Próxima rampa" : "Ver resultado";

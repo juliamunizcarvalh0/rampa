@@ -68,9 +68,17 @@
       $("btPalpite").addEventListener("click", function confirma() {
         const g = +$("palpite").value, erro = Math.abs(g - a), pts = Math.max(0, Math.round(100 - 10 * erro));
         pontos += pts; placar([["rampa", `${rodada} de 5`], ["pontos", pontos]]);
-        r.configurar({ ocultarAngulo: false });
+        r.configurar({ ocultarAngulo: false, ocultarCotas: false });
         const m = r.medidas();
-        $("retOlho").innerHTML = `<div class="retorno ${erro <= 3 ? "bom" : "pensa"}"><b>${fmt(a, 1)}°</b> de verdade · seu palpite: ${g}° · <b>+${pts} pontos</b><br>tg = ${fmt(m.tg, 3)} · sen = ${fmt(m.sen, 3)} · cos = ${fmt(m.cos, 3)} · inclinação de ${fmt(m.pct, 1)}%</div>`;
+        const ref = a < 10 ? "Rampas abaixo de 10° parecem quase planas: a altura é menos de 1/5 do chão. A rampa da norma (4,76°) sobe só 1 para cada 12."
+          : a < 27 ? "Entre 10° e 27°, a altura fica entre 1/5 e metade do chão (tangente de 0,18 a 0,5)."
+          : a < 40 ? "Perto de 30°, a altura é a metade da rampa inclinada (sen 30° = 0,5)."
+          : a <= 50 ? "Perto de 45°, a altura é igual ao chão (tg 45° = 1): o triângulo é metade de um quadrado."
+          : "Acima de 45°, a altura é maior que o chão (tangente maior que 1).";
+        $("retOlho").innerHTML = `<div class="retorno ${erro <= 3 ? "bom" : "pensa"}"><b>${fmt(a, 1)}°</b> de verdade · seu palpite: ${g}° · <b>+${pts} pontos</b>
+          <p style="margin:.5em 0 0"><b>Como saber sem adivinhar:</b> agora as medidas apareceram no desenho. Altura ÷ chão = ${fmt(m.h, 1)} ÷ ${fmt(m.c, 1)} = <b>${fmt(m.tg, 3)}</b>, que é a tangente do ângulo. Na calculadora, em graus: tan⁻¹(${fmt(m.tg, 3)}) = <b>${fmt(a, 1)}°</b>.</p>
+          <p style="margin:.4em 0 0">${ref}</p>
+          <p class="nota" style="margin:.4em 0 0">sen = ${fmt(m.sen, 3)} · cos = ${fmt(m.cos, 3)} · inclinação de ${fmt(m.pct, 1)}%. Estimar treina o olho; calcular dá a certeza.</p></div>`;
         LR.som(erro <= 3 ? "acerto" : "erro");
         $("palpite").disabled = true;
         const b = $("btPalpite"); b.textContent = rodada < 5 ? "Próxima rampa" : "Ver resultado";

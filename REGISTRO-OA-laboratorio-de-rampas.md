@@ -6,7 +6,7 @@ Registro de reúso no formato sugerido pela Metodologia Intera 2.0 (grupo Intera
 - **Título:** Laboratório de Rampas — quantos graus tem uma rampa acessível?
 - **Tipo:** simulação com jogos educacionais (HTML5).
 - **Autoria:** [nomes do grupo] — projeto extensionista da disciplina Tendências em Educação Matemática.
-- **Versão:** 3.1 · dezembro de 2026.
+- **Versão:** 3.2 · dezembro de 2026.
 - **Licença:** código MIT; conteúdo CC BY 4.0.
 
 ## 2. Resumo pedagógico
@@ -29,7 +29,7 @@ Quatro telas desenhadas como pranchas de engenharia: Início (00), Laboratório 
 - Versão 1: simulador simples (ângulo, tamanho, razões, tabela, desafios).
 - Versão 2: abas, três jogos, história e QR code.
 - Versão 3: redesenho visual, rampa arrastável, cadeira de rodas e esforço, sequência Descobrir, insígnias sem ranking, meta coletiva, menu de acessibilidade completo, VLibras, código organizado para GitHub.
-- **A completar:** rodadas de teste com a professora da disciplina e com estudantes, e data de aprovação.
+- **A completar:** rodadas de teste com a professora da disciplina e com estudantes (roteiro em `docs/TESTE-COM-ESTUDANTES.md`), e data de aprovação.
 
 ## 6. Decisões de projeto
 - **Razões ocultas e nomes depois:** coerência com o Ensino Exploratório; entregar os nomes no início reduziria a exigência cognitiva da tarefa.
@@ -58,7 +58,7 @@ Ver a seção “Como o código está organizado” no README.
 - **SCORM:** não gerado nesta versão; o arquivo único pode ser empacotado como SCORM para AVAs, se necessário.
 
 ## 10. Curadoria e recursos de terceiros
-- Norma: ABNT NBR 9050:2020 (limite de inclinação 8,33%, 1 : 12).
+- Norma: ABNT NBR 9050:2020, Tabela 4 (inclinação até 5% com segmentos de até 1,50 m; até 6,25% com até 1,00 m; até 8,33%, ou 1 : 12, com até 0,80 m e no máximo 15 segmentos) e Tabela 5 (8,33% a 12,5% só em reformas). O OA adota 1 : 12 como limite e mantém todas as rampas abaixo de 80 cm.
 - História: Papiro de Rhind (problemas 56 a 60, seked); MacTutor History of Mathematics, “The trigonometric functions” (Universidade de St Andrews); Encyclopaedia Britannica, “Trigonometry: India and the Islamic world”; Maor, *Trigonometric delights* (Princeton, 1998); Eves, *Introdução à história da matemática* (Unicamp, 2004).
 - Nenhuma imagem de terceiros: todos os desenhos são SVG feitos para o projeto.
 - **A conferir pelo grupo/professora:** todas as informações históricas, antes do uso em sala.
@@ -89,4 +89,5 @@ Ver a tabela “Como adaptar” no README. Tamanho do grão: cada tela funciona 
 - 1.0 — simulador básico.
 - 2.0 — jogos, história, QR code.
 - 3.0 — redesenho completo, Descobrir, acessibilidade ampliada, VLibras, código organizado, versão offline.
+- 3.2 — contexto da Tabela 4 da NBR 9050 (aviso acima de 80 cm), esforço em kgf e N com as simplificações explícitas, retorno do Olho de engenheiro com o cálculo pela tangente, roteiro de teste com estudantes.
 - 3.1 — retiradas as telas História e Seminário; site publicado em https://juliamunizcarvalh0.github.io/rampa/
