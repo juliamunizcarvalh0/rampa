@@ -18,7 +18,7 @@ Funciona no computador, no tablet e no celular, **sem instalar nada, sem cadastr
 
 ## A ideia em 30 segundos
 
-A norma brasileira de acessibilidade (ABNT NBR 9050) limita a inclinação das rampas a **1 : 12**, ou 8,33%. No dia a dia, muita gente fala de inclinação em **graus**. Quem traduz uma linguagem na outra é a **tangente**. E para entender a tangente — e o seno e o cosseno — é preciso descobrir uma coisa surpreendente: **as razões entre os lados de um triângulo retângulo não dependem do tamanho, só do ângulo.**
+A norma brasileira de acessibilidade (ABNT NBR 9050:2020, Tabela 4) admite rampas de até **1 : 12**, ou 8,33%, em segmentos que vencem no máximo 80 cm de altura (rampas mais suaves podem vencer mais: 6,25% até 1,00 m, 5% até 1,50 m). O Laboratório adota 1 : 12 como limite, e todas as suas rampas ficam abaixo de 80 cm. No dia a dia, muita gente fala de inclinação em **graus**. Quem traduz uma linguagem na outra é a **tangente**. E para entender a tangente — e o seno e o cosseno — é preciso descobrir uma coisa surpreendente: **as razões entre os lados de um triângulo retângulo não dependem do tamanho, só do ângulo.**
 
 O Laboratório foi feito para que essa descoberta aconteça nas mãos de quem usa.
 
@@ -34,7 +34,7 @@ O Laboratório foi feito para que essa descoberta aconteça nas mãos de quem us
 
 ## Como usar em sala
 
-O passo a passo de cada tela, um roteiro de 15 minutos para explorar com a turma e as respostas dos jogos estão no **[Guia de uso](docs/GUIA-DE-USO.md)**.
+O passo a passo de cada tela, um roteiro de 15 minutos para explorar com a turma e as respostas dos jogos estão no **[Guia de uso](docs/GUIA-DE-USO.md)**. O Laboratório ainda não foi testado com estudantes; antes de usar com uma turma, faça o teste rápido do **[Roteiro de teste com estudantes](docs/TESTE-COM-ESTUDANTES.md)**.
 
 Resumo da estação de 15 minutos:
 
