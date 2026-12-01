@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Rampas — quantos graus tem uma rampa acessível?</title>
+<meta name="description" content="Simulador e jogos para aprender seno, cosseno e tangente a partir de rampas acessíveis. Recurso educacional aberto para o 9º ano.">
+<meta property="og:title" content="Laboratório de Rampas">
+<meta property="og:description" content="Arraste a rampa, descubra o seno, o cosseno e a tangente e jogue. Quantos graus tem uma rampa acessível?">
+<meta property="og:image" content="assets/capa-redes.png">
+<meta name="theme-color" content="#15233B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ======================= CABEÇALHO ======================= -->
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Laboratório de Rampas, página inicial">
+    <svg viewBox="0 0 38 26" aria-hidden="true"><path d="M2 24 H36 V6 Z" fill="#E3ECFA" stroke="#15233B" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 24 A11 11 0 0 0 12.4 20.6" fill="none" stroke="#FFC53D" stroke-width="3.2" stroke-linecap="round"/></svg>
+    Laboratório de Rampas
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#inicio">Início</a>
+    <a href="#laboratorio">Laboratório</a>
+    <a href="#descobrir">Descobrir</a>
+    <a href="#jogos">Jogos</a>
+  </nav>
+  <button class="btn-acess" id="abrirAcess" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.2" fill="currentColor"/><path d="M5 8.5 12 10l7-1.5M12 10v5l-3.5 6M12 15l3.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Acessibilidade
+  </button>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- ======================= INÍCIO ======================= -->
+<section class="vista" id="v-inicio" aria-labelledby="t-inicio">
+  <div class="prancha">
+    <div class="heroi">
+      <div>
+        <h1 id="t-inicio">Quantos graus tem uma rampa acessível?</h1>
+        <p class="linha-fina">A norma brasileira diz “1 para 12”. O pedreiro diz “uns 5 graus”. Arraste a ponta amarela da rampa e descubra quem está certo.</p>
+        <div class="leituras" aria-live="polite">
+          <div><b id="h-ang">4,76°</b><small>ângulo</small></div>
+          <div><b id="h-pct">8,33%</b><small>inclinação</small></div>
+          <div><b id="h-raz">1 : 12</b><small>razão</small></div>
+        </div>
+        <p><span id="h-selo" class="selo-norma ok">Atende à norma</span></p>
+        <div class="fila" style="margin-top:18px">
+          <a class="btn tinta" href="#laboratorio">Entrar no laboratório</a>
+          <a class="btn obra" href="#jogos">Jogar</a>
+        </div>
+      </div>
+      <div class="palco">
+        <span class="dica-arrasto" aria-hidden="true">arraste a ponta amarela</span>
+        <svg id="svgHeroi" viewBox="0 0 760 420" role="img" aria-labelledby="svgHeroiDesc"><desc id="svgHeroiDesc">Rampa desenhada como um triângulo retângulo, com cotas de altura e comprimento.</desc></svg>
+      </div>
+    </div>
+    <div class="grade-3 trilhas">
+      <a class="trilha" href="#descobrir"><span class="num">1</span><h3>Descobrir</h3><p>Cinco perguntas curtas. Você mexe na rampa, responde e descobre por que o seno pertence ao ângulo.</p></a>
+      <a class="trilha" href="#jogos"><span class="num">2</span><h3>Jogar</h3><p>Estime ângulos, decida se a rampa é legal e resolva missões, da biblioteca à Grande Pirâmide.</p></a>
+      <a class="trilha" href="#laboratorio"><span class="num">3</span><h3>Experimentar</h3><p>Arraste a rampa, suba com a cadeira de rodas e cumpra os oito desafios do laboratório.</p></a>
+    </div>
+    <div class="carimbo" aria-hidden="true"><span>Prancha 00</span><span>Apresentação · escala livre</span></div>
+  </div>
+</section>
+
+<!-- ======================= LABORATÓRIO ======================= -->
+<section class="vista" id="v-laboratorio" aria-labelledby="t-lab">
+  <div class="prancha">
+    <div class="cabeca-vista">
+      <div><h2 id="t-lab">Laboratório</h2><p>Mude o ângulo e o tamanho. O que muda? O que não muda?</p></div>
+      <div class="chips" role="group" aria-label="Rampas prontas">
+        <button class="chip" data-preset="4.7636,432">Rampa da norma</button>
+        <button class="chip" data-preset="12,300">Garagem</button>
+        <button class="chip" data-preset="20,300">Pista de skate</button>
+        <button class="chip" data-preset="30,300">Escada rolante</button>
+        <button class="chip" data-preset="51.84,300">Pirâmide de Quéops</button>
+      </div>
+    </div>
+    <div class="grade-2">
+      <div>
+        <div class="palco"><svg id="svgLab" viewBox="0 0 760 420" role="img" aria-labelledby="svgLabDesc"><desc id="svgLabDesc">Rampa do laboratório. Use os controles abaixo ou arraste a ponta amarela.</desc></svg></div>
+        <div class="controle"><label for="cAng">Ângulo</label><input id="cAng" type="range" min="1" max="60" step="0.01" value="12"><output id="oAng" for="cAng"></output></div>
+        <div class="controle"><label for="cTam">Comprimento no chão</label><input id="cTam" type="range" min="50" max="800" step="1" value="300"><output id="oTam" for="cTam"></output></div>
+        <div class="fila" aria-label="Ajuste fino do ângulo">
+          <button class="btn pequeno" data-da="-1">−1°</button><button class="btn pequeno" data-da="-0.1">−0,1°</button><button class="btn pequeno" data-da="-0.01">−0,01°</button>
+          <button class="btn pequeno" data-da="0.01">+0,01°</button><button class="btn pequeno" data-da="0.1">+0,1°</button><button class="btn pequeno" data-da="1">+1°</button>
+        </div>
+        <div class="fila" style="margin-top:10px">
+          <label class="interruptor"><input type="checkbox" id="travaAng"> Travar o ângulo ao arrastar</label>
+          <button class="btn pequeno" id="btFantasma">Guardar contorno</button>
+          <button class="btn pequeno obra" id="btSubir">Subir com a cadeira de rodas</button>
+        </div>
+      </div>
+      <div>
+        <div class="medidas" aria-live="polite">
+          <div><small>altura h</small><b id="mH"></b></div>
+          <div><small>chão c</small><b id="mC"></b></div>
+          <div><small>rampa r</small><b id="mR"></b></div>
+        </div>
+        <label class="interruptor"><input type="checkbox" id="swValores"> Mostrar os valores das razões</label>
+        <label class="interruptor"><input type="checkbox" id="swNomes"> Mostrar os nomes (seno, cosseno, tangente)</label>
+        <label class="interruptor"><input type="checkbox" id="swNorma" checked> Mostrar o limite da norma</label>
+        <div id="razoes" aria-live="polite"></div>
+        <div id="estadoNorma" class="estado-norma" role="status"></div>
+        <div class="esforco" aria-live="polite">
+          <div class="fila" style="justify-content:space-between"><b>Esforço para subir</b><span id="esfTxt"></span></div>
+          <div class="barra" aria-hidden="true"><i id="esfBarra"></i></div>
+          <p class="nota" style="margin-top:6px">Modelo simplificado, sem atrito: para subir, quem empurra uma cadeira com 100 kg (pessoa e cadeira) faz uma força parecida com a de erguer 100 × sen θ kg.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grade-2" style="margin-top:22px">
+      <div class="bloco">
+        <div class="fila" style="justify-content:space-between"><h3 style="margin:0">Tabela da turma</h3><div class="fila"><button class="btn pequeno tinta" id="btReg">Registrar rampa</button><button class="btn pequeno" id="btCopiar">Copiar</button><button class="btn pequeno" id="btLimpar">Limpar</button></div></div>
+        <div style="overflow-x:auto;margin-top:10px"><table class="tabela"><thead><tr><th>ângulo</th><th>c</th><th>h</th><th>r</th><th id="th1">h ÷ c</th><th id="th2">h ÷ r</th><th id="th3">c ÷ r</th></tr></thead><tbody id="tabLab"></tbody></table></div>
+      </div>
+      <div class="bloco">
+        <h3>Desafios do laboratório</h3>
+        <div class="conquistas" id="desafiosLab"></div>
+      </div>
+    </div>
+    <div class="carimbo" aria-hidden="true"><span>Prancha 01</span><span>Laboratório · medidas em cm</span></div>
+  </div>
+</section>
+
+<!-- ======================= DESCOBRIR ======================= -->
+<section class="vista" id="v-descobrir" aria-labelledby="t-desc">
+  <div class="prancha">
+    <div class="cabeca-vista"><div><h2 id="t-desc">Descobrir</h2><p>Primeiro você testa e responde. Os nomes chegam no final.</p></div></div>
+    <div class="trilho" id="trilhoDesc" aria-hidden="true"></div>
+    <div class="grade-2">
+      <div><div class="palco"><svg id="svgDesc" viewBox="0 0 760 420" role="img" aria-label="Rampa para testar as perguntas"></svg></div>
+        <div class="controle"><label for="dAng">Ângulo</label><input id="dAng" type="range" min="5" max="60" step="1" value="30"><output id="odAng"></output></div>
+        <div class="controle"><label for="dTam">Comprimento no chão</label><input id="dTam" type="range" min="80" max="700" step="1" value="200"><output id="odTam"></output></div>
+        <div id="dRazoes"></div>
+      </div>
+      <div id="passoDesc" aria-live="polite"></div>
+    </div>
+    <div class="carimbo" aria-hidden="true"><span>Prancha 02</span><span>Descobrir · 5 passos</span></div>
+  </div>
+</section>
+
+<!-- ======================= JOGOS ======================= -->
+<section class="vista" id="v-jogos" aria-labelledby="t-jogos">
+  <div class="prancha">
+    <div id="menuJogos">
+      <div class="cabeca-vista">
+        <div><h2 id="t-jogos">Jogos</h2><p>Três jogos curtos. Cada um guarda uma insígnia.</p></div>
+        <div class="fila">
+          <label for="apelido"><b>Seu apelido</b></label>
+          <input type="text" id="apelido" maxlength="20" placeholder="ex.: Hipátia" style="width:12em">
+        </div>
+      </div>
+      <div class="grade-3">
+        <button class="cartao-jogo" data-jogo="olho">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="#FFF3D1" stroke="#15233B" stroke-width="2.5"/><path d="M8 44 H46 V20 Z" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5"/><path d="M19 44 A11 11 0 0 0 18 39" fill="none" stroke="#FFC53D" stroke-width="4"/><text x="23" y="40" font-size="12" font-weight="700" fill="#15233B">?</text></svg>
+          <h3>Olho de engenheiro</h3><p>Uma rampa aparece sem o ângulo. Quanto mais perto o seu palpite, mais pontos.</p><span class="rodape">5 rampas · cerca de 3 min</span></button>
+        <button class="cartao-jogo" data-jogo="legal">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="30" height="40" rx="4" fill="#fff" stroke="#15233B" stroke-width="2.5" transform="rotate(-8 21 28)"/><rect x="18" y="8" width="30" height="40" rx="4" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5"/><text x="33" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#15233B">5°</text></svg>
+          <h3>Rampa legal?</h3><p>Graus, porcentagem, razão ou seno. A rampa da carta atende à norma?</p><span class="rodape">10 cartas · cerca de 3 min</span></button>
+        <button class="cartao-jogo" data-jogo="missoes">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 46 L24 14 L42 46 Z" fill="#FFF3D1" stroke="#15233B" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 46 H52 V40 Z" fill="#E3ECFA" stroke="#15233B" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <h3>Missões</h3><p>Seis problemas: o jardim, a biblioteca, a escada rolante, a pista de skate e a Grande Pirâmide.</p><span class="rodape">6 missões · cerca de 6 min</span></button>
+      </div>
+      <div class="fila" style="margin-top:14px">
+        <label class="interruptor"><input type="checkbox" id="modoRelampago"> Modo relâmpago (com cronômetro no “Rampa legal?”)</label>
+      </div>
+      <div class="bloco suave" style="margin-top:18px">
+        <h3>Suas insígnias</h3>
+        <div class="insignias" id="insignias"></div>
+        <div class="fila" style="justify-content:center"><button class="btn obra" id="btCert">Ver meu certificado</button></div>
+      </div>
+    </div>
+    <div id="areaJogo" hidden>
+      <div class="fila" style="justify-content:space-between"><h2 id="tituloJogo" style="margin:0"></h2><button class="btn pequeno" id="btSairJogo">Voltar aos jogos</button></div>
+      <div class="placar" id="placarJogo" aria-live="polite"></div>
+      <div id="corpoJogo"></div>
+    </div>
+    <div id="areaCert" hidden></div>
+    <div class="carimbo" aria-hidden="true"><span>Prancha 03</span><span>Jogos · sem cadastro</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape-site">
+  <div><button id="abrirPriv">Privacidade</button> · <button id="abrirSobre">Sobre e créditos</button></div>
+</footer>
+
+<!-- ======================= DIÁLOGOS ======================= -->
+<dialog id="dlgAcess" aria-labelledby="tAcess">
+  <div class="dialogo-topo"><h2 id="tAcess">Acessibilidade</h2><button class="btn pequeno" data-fechar>Fechar</button></div>
+  <div class="dialogo-corpo">
+    <div class="grupo-acess"><b>Tamanho da letra</b><div class="fila"><button class="btn pequeno" id="aMenos" aria-label="Diminuir a letra">A−</button><button class="btn pequeno" id="aMais" aria-label="Aumentar a letra">A+</button></div></div>
+    <label class="interruptor"><input type="checkbox" data-pref="contraste"> Alto contraste</label>
+    <label class="interruptor"><input type="checkbox" data-pref="invertido"> Inverter cores</label>
+    <label class="interruptor"><input type="checkbox" data-pref="espacado"> Mais espaço entre linhas e letras</label>
+    <label class="interruptor"><input type="checkbox" data-pref="fonte-simples"> Trocar a fonte por uma mais simples</label>
+    <label class="interruptor"><input type="checkbox" data-pref="sem-movimento"> Pausar animações</label>
+    <label class="interruptor"><input type="checkbox" data-pref="sons"> Sons de acerto e erro</label>
+    <div class="grupo-acess"><b>Ouvir o texto</b><div class="fila"><button class="btn pequeno tinta" id="btLer">Ler esta tela</button><button class="btn pequeno" id="btParar">Parar</button></div></div>
+    <p class="nota" style="margin:0">Dica: selecione um trecho antes de clicar em “Ler esta tela” para ouvir só ele. Para Libras, use o botão azul do VLibras no canto da tela (aparece quando há internet).</p>
+    <button class="btn" id="btRestaurar">Voltar às configurações originais</button>
+  </div>
+</dialog>
+
+<dialog id="dlgPriv" aria-labelledby="tPriv">
+  <div class="dialogo-topo"><h2 id="tPriv">Privacidade</h2><button class="btn pequeno" data-fechar>Fechar</button></div>
+  <div class="dialogo-corpo">
+    <p>O Laboratório não pede cadastro e não envia nenhum dado. O apelido, as insígnias e as preferências de acessibilidade ficam guardados só neste aparelho, no armazenamento do navegador, e podem ser apagados a qualquer momento.</p>
+    <p>O VLibras, tradutor de Libras do governo federal, é carregado de vlibras.gov.br quando há internet. Ele segue a política de privacidade do próprio serviço.</p>
+    <button class="btn" id="btApagar">Apagar meus dados deste aparelho</button>
+  </div>
+</dialog>
+
+<dialog id="dlgSobre" aria-labelledby="tSobre">
+  <div class="dialogo-topo"><h2 id="tSobre">Sobre e créditos</h2><button class="btn pequeno" data-fechar>Fechar</button></div>
+  <div class="dialogo-corpo">
+    <p>Feito para a proposta didática “Quantos graus tem uma rampa acessível?”, para o 9º ano, no projeto extensionista da disciplina Tendências em Educação Matemática. A proposta segue o Ensino Exploratório: primeiro explorar, depois nomear.</p>
+    <p>Código sob licença MIT; textos e imagens sob CC BY 4.0: copie, adapte e compartilhe, citando a fonte.</p>
+    <p class="nota">Fontes tipográficas Atkinson Hyperlegible (Braille Institute) e Barlow Condensed, licença SIL OFL. Tradução para Libras: VLibras (governo federal).</p>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<div class="sr" id="falar" aria-live="polite"></div>
+
+<!-- ======================= SCRIPTS (ordem importa) ======================= -->
+<script src="js/util.js"></script>
+<script src="js/rampa.js"></script>
+<script src="js/acessibilidade.js"></script>
+<script src="js/laboratorio.js"></script>
+<script src="js/descobrir.js"></script>
+<script src="js/jogos.js"></script>
+<script src="js/app.js"></script>
+
+<!-- VLibras: tradutor gratuito de Libras do governo federal (só aparece com internet) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script>
+(function(){if(location.protocol==="file:")return;var s=document.createElement("script");s.src="https://vlibras.gov.br/app/vlibras-plugin.js";s.async=true;s.onload=function(){try{new window.VLibras.Widget("https://vlibras.gov.br/app")}catch(e){}};document.body.appendChild(s)})();
+</script>
+</body>
+</html>
