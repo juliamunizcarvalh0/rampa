@@ -124,7 +124,7 @@ O desenvolvimento seguiu princípios da **Metodologia Intera 2.0** (grupo Intera
 
 ## Créditos e licença
 
-- Autoria: **[nomes do grupo]**, projeto extensionista da disciplina Tendências em Educação Matemática, 2026.
+- Autoria: **Julia Muniz Carvalho, Luana Selvino de Oliveira e Vitoria Ferreira Mazzaro**, projeto extensionista da disciplina Tendências em Educação Matemática, 2026.
 - Código: licença **MIT** ([LICENSE](LICENSE)).
 - Textos, imagens e atividades: **CC BY 4.0** ([LICENCA-CONTEUDO.md](LICENCA-CONTEUDO.md)) — copie, adapte e compartilhe, citando a fonte.
 - Fontes Atkinson Hyperlegible (Braille Institute) e Barlow Condensed (The Barlow Project): SIL Open Font License.

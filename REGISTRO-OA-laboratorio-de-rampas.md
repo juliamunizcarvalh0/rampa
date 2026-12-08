@@ -5,7 +5,7 @@ Registro de reúso no formato sugerido pela Metodologia Intera 2.0 (grupo Intera
 ## 1. Identificação
 - **Título:** Laboratório de Rampas — quantos graus tem uma rampa acessível?
 - **Tipo:** simulação com jogos educacionais (HTML5).
-- **Autoria:** [nomes do grupo] — projeto extensionista da disciplina Tendências em Educação Matemática.
+- **Autoria:** Julia Muniz Carvalho, Luana Selvino de Oliveira e Vitoria Ferreira Mazzaro — projeto extensionista da disciplina Tendências em Educação Matemática.
 - **Versão:** 3.2 · dezembro de 2026.
 - **Licença:** código MIT; conteúdo CC BY 4.0.
 
